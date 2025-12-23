@@ -1,0 +1,300 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #0f172a, #020617);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    overflow-y: auto;
+    color: #fff;
+}
+
+/* Container */
+.container {
+    text-align: center;
+    width: 100%;
+    max-width: 700px;
+    padding: 20px;
+    animation: fadeIn 1.2s ease;
+}
+
+.title {
+    font-size: 3rem;
+    margin-bottom: 25px;
+    background: linear-gradient(90deg, #00d4ff, #7f5cff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Search */
+#searchInput {
+    width: 100%;
+    padding: 15px 20px;
+    border-radius: 50px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    margin-bottom: 35px;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+#searchInput:focus {
+    background: rgba(255,255,255,0.2);
+    transform: scale(1.02);
+}
+
+/* Shortcuts */
+.shortcuts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 20px;
+    text-decoration: none;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    backdrop-filter: blur(12px);
+    transition: 0.4s;
+    position: relative;
+    overflow: hidden;
+}
+
+.card i {
+    font-size: 2rem;
+}
+
+.card span {
+    font-size: 0.9rem;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+    transform: translateX(-100%);
+}
+
+.card:hover::before {
+    animation: shine 0.8s;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.05);
+    background: rgba(255,255,255,0.15);
+}
+
+/* Animations */
+@keyframes shine {
+    to {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Bolhas */
+.bubble {
+    position: fixed;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    pointer-events: none;
+    animation: bubbleFade 1.5s linear forwards;
+}
+
+@keyframes bubbleFade {
+    from {
+        transform: scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+
+/* Gmail Button */
+.gmail-btn {
+    position: fixed;
+    top: 20px;
+    right: 25px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    color: white;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.gmail-btn i {
+    font-size: 1rem;
+}
+
+.gmail-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    .title {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+    }
+
+    #searchInput {
+        padding: 14px 18px;
+        font-size: 0.95rem;
+    }
+
+    .shortcuts {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .card {
+        padding: 18px 10px;
+        border-radius: 18px;
+    }
+
+    .gmail-btn {
+        top: 12px;
+        right: 12px;
+        padding: 8px 12px;
+        font-size: 0.8rem;
+    }
+}
+
+/* Splash */
+#splash {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, #0f172a, #020617);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    animation: splashOut 1s ease forwards;
+    animation-delay: 1.5s;
+}
+
+#splash h1 {
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    animation: pulse 1.2s infinite;
+}
+
+@keyframes splashOut {
+    to {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+/* Add Button */
+.add-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: none;
+    background: #0a84ff;
+    color: white;
+    font-size: 22px;
+    box-shadow: 0 10px 25px rgba(10,132,255,.5);
+    cursor: pointer;
+    transition: transform .3s ease;
+    z-index: 1000;
+}
+
+.add-btn:active {
+    transform: scale(.9);
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background: #0b1220;
+    padding: 20px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 320px;
+    animation: iosPop .35s ease;
+}
+
+.modal-content h2 {
+    margin-bottom: 12px;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    border: none;
+}
+
+.modal-content button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 14px;
+    border: none;
+    background: #0a84ff;
+    color: white;
+    font-weight: bold;
+}
+
+@keyframes iosPop {
+    from { transform: scale(.8); opacity: 0 }
+    to { transform: scale(1); opacity: 1 }
+}

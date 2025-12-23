@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Hub-Site</title>
+
+    <!-- PWA -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050b14">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icons/icon-192.png">
+
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#050b14">
+
+</head>
+
+<body>
+
+    <!-- Splash Screen -->
+    <div id="splash">
+        <h1>Hub-Site</h1>
+    </div>
+
+    <!-- Gmail no canto superior direito -->
+    <a href="https://mail.google.com/" class="gmail-btn">
+        <i class="fa-solid fa-envelope"></i>
+    </a>
+
+    <!-- Conteúdo principal -->
+    <div class="container">
+        <h1 class="title">Hub-Site</h1>
+
+        <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="Pesquisar ou digitar um endereço"
+            autocomplete="off"
+        >
+
+        <div class="shortcuts" id="shortcuts">
+
+            <a href="https://www.youtube.com/" class="card">
+                <i class="fa-brands fa-youtube"></i>
+                <span>YouTube</span>
+            </a>
+
+            <a href="https://discord.com" class="card">
+                <i class="fa-brands fa-discord"></i>
+                <span>Discord</span>
+            </a>
+
+            <a href="https://chatgpt.com/" class="card">
+                <i class="fa-solid fa-robot"></i>
+                <span>ChatGPT</span>
+            </a>
+
+            <a href="https://www.xbox.com/pt-BR/auth/msa?action=logIn&returnUrl=%2Fpt-BR%2Fplay%2Fgames%2Ffortnite%2FBT5P2X999VH2&prompt=none" class="card">
+                <i class="fa-brands fa-xbox"></i>
+                <span>Fortnite</span>
+            </a>
+
+            <a href="https://hotmart.com/pt-br/club/noneclass/products/499733" class="card">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>NoneClass</span>
+            </a>
+
+            <a href="https://www.tiktok.com/pt-BR/" class="card">
+                <i class="fa-brands fa-tiktok"></i>
+                <span>TikTok</span>
+            </a>
+
+            <a href="https://fast.com/pt/" class="card">
+                <i class="fa-solid fa-gauge-high"></i>
+                <span>Velocidade</span>
+            </a>
+
+        </div>
+    </div>
+
+    <!-- BOTÃO ADD ATALHO -->
+    <button id="addShortcutBtn" class="add-btn">
+        <i class="fa-solid fa-plus"></i>
+    </button>
+
+    <!-- MODAL -->
+    <div id="shortcutModal" class="modal">
+        <div class="modal-content">
+            <h2>Novo Atalho</h2>
+            <input type="text" id="shortcutName" placeholder="Nome do site">
+            <input type="url" id="shortcutUrl" placeholder="https://site.com">
+            <button id="saveShortcut">Adicionar</button>
+        </div>
+    </div>
+
+    <!-- JS (SEMPRE POR ÚLTIMO) -->
+    <script src="script.js"></script>
+
+</body>
+</html>
